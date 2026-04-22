@@ -1,18 +1,43 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Demande de Visa</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de Visa Transformable</title>
+    <style>
+        .error-message { color: red; margin: 10px 0; padding: 10px; border: 1px solid red; background-color: #ffe6e6; }
+        .error-item { margin: 5px 0; }
+        .success-message { color: green; margin: 10px 0; padding: 10px; border: 1px solid green; background-color: #e6ffe6; }
+    </style>
 </head>
 <body>
 
-<h2>Formulaire de demande de visa</h2>
+<h2>Formulaire de demande de visa transformable</h2>
 
-<form action="saveVisaTransformable" method="post">
+<!-- ================= AFFICHAGE DES ERREURS ================= -->
+<c:if test="${not empty errors}">
+    <div class="error-message">
+        <strong>Erreurs de validation:</strong>
+        <c:forEach var="error" items="${errors}">
+            <div class="error-item">❌ ${error}</div>
+        </c:forEach>
+    </div>
+</c:if>
+
+<!-- ================= MESSAGE DE SUCCÈS ================= -->
+<c:if test="${not empty successMessage}">
+    <div class="success-message">
+        <strong>✅ ${successMessage}</strong>
+    </div>
+</c:if>
+
+<form action="saveDemande" method="post">
 
     <!-- ================= DATE DEMANDE ================= -->
     Date demande :
-    <input type="date" name="date_demande"><br><br>
+    <input type="date" name="date_demande" required><br><br>
 
     <!-- ================= PERSONNE ================= -->
     <h3>Informations personnelles</h3>
@@ -32,7 +57,7 @@
         <option value="Femme">Femme</option>
     </select><br><br>
 
-    Téléphone :
+    Contact :
     <input type="text" name="telephone"><br><br>
 
     Email :
@@ -64,19 +89,19 @@
         <option value="1">Célibataire</option>
         <option value="2">Marié(e)</option>
         <option value="3">Divorcé(e)</option>
-    </select><br><br>
-
-    <!-- ================= VISA ================= -->
+    </select><br><br>    <!-- ================= VISA ================= -->
     <h3>Type de visa</h3>
 
     Type :
-    <select name="id_type_visa">
+    <select name="id_type_visa" id="typeVisa" onchange="updateDocuments()">
+        <option value="">---</option>
         <option value="1">Transformable</option>
         <option value="2">Non-transformable</option>
     </select><br><br>
 
     Catégorie :
-    <select name="id_categorie_visa">
+    <select name="categorie_visa" id="categorieVisa" onchange="updateDocuments()">
+        <option value="">---</option>
         <option value="1">Travailleur</option>
         <option value="2">Investisseur</option>
     </select><br><br>
@@ -84,15 +109,53 @@
     <!-- ================= DOCUMENTS ================= -->
     <h3>Documents fournis</h3>
 
-    <input type="checkbox" name="documents[]" value="1"> Photo<br>
-    <input type="checkbox" name="documents[]" value="2"> Passeport<br>
-    <input type="checkbox" name="documents[]" value="3"> Justificatif de domicile<br>
-    <input type="checkbox" name="documents[]" value="4"> Contrat de travail<br>
-    <input type="checkbox" name="documents[]" value="5"> Preuve d’investissement<br><br>
+    <div id="documentsContainer">
+        <c:forEach var="document" items="${documentsCat}">
+            <input type="checkbox" name="documents" value="${document.id}"> ${document.nom}<br>
+        </c:forEach>
+    </div><br>
 
     <input type="submit" value="Envoyer la demande">
 
 </form>
+
+<script>
+function updateDocuments() {
+    const typeId = document.getElementById('typeVisa').value;
+    const categorieId = document.getElementById('categorieVisa').value;
+
+    let url = '';
+
+    // 1️⃣ seulement type
+    if (typeId && !categorieId) {
+        url = '/api/documents/type/' + typeId;
+    }
+    // 2️⃣ seulement catégorie
+    else if (!typeId && categorieId) {
+        url = '/api/documents/categorie/' + categorieId;
+    }
+    // 3️⃣ les deux
+    else if (typeId && categorieId) {
+        url = '/api/documents/' + typeId + '/' + categorieId;
+    }
+    // rien sélectionné
+    else {
+        document.getElementById('documentsContainer').innerHTML = '';
+        return;
+    }
+
+    fetch(url)
+        .then(response => response.json())
+        .then(documents => {
+            let html = '';
+            documents.forEach(doc => {
+                html += '<input type="checkbox" name="documents" value="' + doc.id + '"> ' + doc.nom + '<br>';
+            });
+            document.getElementById('documentsContainer').innerHTML = html;
+        })
+        .catch(error => console.error('Erreur:', error));
+}
+</script>
 
 </body>
 </html>

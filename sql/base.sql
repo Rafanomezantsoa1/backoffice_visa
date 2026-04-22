@@ -52,18 +52,19 @@ create table nationalite_demandeur(
     id_nationalite int references nationalite(id)
 );
 
-create table visa (
+create table demande (
     id serial primary key,
     id_passeport int references passeport_demandeur(id),
     id_type_visa int references type_visa(id),
-    id_categorie_visa int references categorie_visa(id)
+    id_categorie_visa int references categorie_visa(id),
+    id_statut int references statut(id)
 );
 
 create table date_visa (
     id serial primary key,
     date_delivrance date,
     date_expiration date,
-    id_visa int references visa(id)
+    id_demande int not null references demande(id)
 );
 
 create table statut (
@@ -80,7 +81,7 @@ create table historique_visa (
 create table carte_resident (
     id serial primary key,
     numero varchar(255) not null,
-    id_visa int references visa(id)
+    id_demande int references demande(id)
 );
 
 create table document (
@@ -90,7 +91,7 @@ create table document (
 
 create table visa_document (
     id serial primary key,
-    id_visa int references visa(id),
+    id_demande int references demande(id),
     id_document int references document(id),
     fourni boolean default false
 );
@@ -102,7 +103,77 @@ create table contrainte_document(
     obligatoire boolean default false
 );
 
+create table contrainte_document_type_visa(
+    id serial primary key,
+    id_type_visa int references type_visa(id),
+    id_document int references document(id),
+    obligatoire boolean default false
+);
 
--- (document misy obligatoire ou tsia
--- + misy statut dossier crée 
+create table visa (
+    id serial primary key,
+    id_demande int references demande(id)
+);
+
+insert into type_visa (nom) values
+('Transformable'),
+('Non-Transformable');
+
+insert into categorie_visa (nom) values
+('travailleur'),
+('insvestisseur');
+
+insert into document (nom) values
+('Photo'),
+('Passeport'),
+('Justificatif de domicile'),
+('Contrat de travail'),
+('Preuve d investissement');
+
+insert into nationalite (libelle) values
+('Malagasy'),
+('Française'),
+('Chinoise'),
+('Indienne'),
+('Autre');
+
+insert into situation_familiale (situation) values
+('Célibataire'),
+('Marié(e)'),
+('Divorcé(e)'),
+('Veuf(ve)');
+
+insert into statut (nom) values
+('Dossier créé'),
+('Scanné (en attente)'),
+('Délivré'),
+('Refusé');
+
+insert into contrainte_document (id_categorie_visa, id_document, obligatoire) values
+(1, 1, true), -- Photo pour travailleur
+(1, 2, true), -- Passeport pour travailleur
+(1, 3, true), -- Justificatif de domicile pour travailleur
+(1, 4, true), -- Contrat de travail pour travailleur
+(1, 5, false), -- Preuve d'investissement pour travailleur
+
+(2, 1, true), -- Photo pour investisseur
+(2, 2, true), -- Passeport pour investisseur
+(2, 3, true), -- Justificatif de domicile pour investisseur
+(2, 4, false), -- Contrat de travail pour investisseur
+(2, 5, true); -- Preuve d'investissement pour investisseur
+
+insert into contrainte_document_type_visa (id_type_visa, id_document, obligatoire) values
+(1, 1, true), -- Photo pour Transformable
+(1, 2, true), -- Passeport pour Transformable
+(1, 3, true), -- Justificatif de domicile pour Transformable
+(1, 4, true), -- Contrat de travail pour Transformable
+(1, 5, false), -- Preuve d'investissement pour Transformable
+
+(2, 1, true), -- Photo pour Non-Transformable
+(2, 2, true), -- Passeport pour Non-Transformable
+(2, 3, true), -- Justificatif de domicile pour Non-Transformable
+(2, 4, false), -- Contrat de travail pour Non-Transformable
+(2, 5, true); -- Preuve d'investissement pour Non-Transformable
+
+-- tbale misy ny visa rehetra au lieu de requete 
 

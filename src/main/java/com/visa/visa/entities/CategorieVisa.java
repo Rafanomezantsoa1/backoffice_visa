@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "categorie_visa")
 @Data
@@ -20,5 +22,6 @@ public class CategorieVisa {
     private String nom;
     
     @OneToMany(mappedBy = "categorieVisa")
+    @JsonIgnore
     private List<ContrainteDocument> contraintes;
 }

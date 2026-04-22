@@ -1,5 +1,7 @@
 package com.visa.visa.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -28,6 +30,7 @@ public class ContrainteDocument {
     
     @ManyToOne
     @JoinColumn(name = "id_document", referencedColumnName = "id")
+    @JsonIgnore
     private Document document;
     
     @Column
