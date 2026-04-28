@@ -115,6 +115,13 @@ create table visa (
     id_demande int references demande(id)
 );
 
+create table duplicata (
+    id serial primary key,
+    id_passeport int references passeport_demandeur(id),
+    id_visa int references visa(id),
+    cause varchar(255)
+);
+
 insert into type_visa (nom) values
 ('Transformable'),
 ('Non-Transformable');

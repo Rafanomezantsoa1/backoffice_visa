@@ -16,6 +16,14 @@
 
 <h2>Formulaire de demande de visa transformable</h2>
 
+<!-- ================= NAVIGATION ================= -->
+<div style="margin-bottom: 20px;">
+    <a href="/demandes/liste" style="display: inline-block; padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">📋 Mes Demandes</a>
+    <a href="/visas/liste" style="display: inline-block; padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">✅ Visas Délivrés</a>
+    <a href="/duplicatas/liste" style="display: inline-block; padding: 10px 15px; background-color: #ff6b6b; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">📋 Duplicatas</a>
+    <a href="/demande-duplicata" style="display: inline-block; padding: 10px 15px; background-color: #6f42c1; color: white; text-decoration: none; border-radius: 5px;">📝 Demande Duplicata</a>
+</div>
+
 <!-- ================= AFFICHAGE DES ERREURS ================= -->
 <c:if test="${not empty errors}">
     <div class="error-message">

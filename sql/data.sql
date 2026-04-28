@@ -83,14 +83,14 @@ create table date_visa (
     id serial primary key,
     date_delivrance date,
     date_expiration date,
-    id_visa int references visa(id)
+    id_demande int references demande(id)
 );
 
 create table historique_visa (
     id serial primary key,
     daty date,
     id_statut int references statut(id),
-    id_visa int references visa(id)
+    id_demande int references demande(id)
 );
 
 -- ================= DOCUMENT =================
@@ -120,6 +120,28 @@ create table carte_resident (
     id serial primary key,
     numero varchar(255) not null,
     id_demande int references demande(id)
+);
+
+create table demande_duplicata (
+    id serial primary key,
+    id_demande int references demande(id),
+    cause varchar(500),
+    statut varchar(50),
+    date_creation date,
+    motif_rejet varchar(500)
+);
+
+create table duplicata (
+    id serial primary key,
+    id_passeport int references passeport_demandeur(id),
+    id_visa int references visa(id),
+    cause varchar(255)
+);
+
+create table duplicata_sans_donnee(
+    id serial primary key,
+    id_demande int references demande(id),
+    id_duplicata int references duplicata(id)
 );
 
 insert into type_visa(nom) values

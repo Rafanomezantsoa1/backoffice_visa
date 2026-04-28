@@ -1,0 +1,13 @@
+ni cocher-na ny piece justificative obligatoire
+
+manamboatra histo visa-passeport 
+asina status oe duplicata na original ny visa
+
+
+maintenant je veux une formulaire de duplicata pour insérer le numero_passeport et la cause 
+
+et le traitrement se fait comme ceci 
+
+on insere dans la table duplicata l'id_passeport qu'on obtientg à partir de numero_passeport, et l'id_visa à partir de cette passeport
+et la cause inséré lors de la formulaire 
+

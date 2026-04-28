@@ -378,12 +378,12 @@ public DemandeSaveResult saveDemande(
         // ===================== 8. VISA =====================
         Visa visa = new Visa();
         visa.setDemande(demande);
-        visaRepository.save(visa);
-
-        // ===================== 9. DATE VISA =====================
+        visaRepository.save(visa);        // ===================== 9. DATE VISA =====================
         DateVisa dateVisa = new DateVisa();
         dateVisa.setDemande(demande);
         dateVisa.setDateDelivrance(dateDemande != null ? dateDemande.toLocalDate() : null);
+        // ⚠️ date_expiration sera définie lors de la validation (valider-demande.jsp)
+        dateVisa.setDateExpiration(null);
 
         dateVisaRepository.save(dateVisa);
 
