@@ -1,169 +1,257 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demande de Visa Transformable</title>
-    <style>
-        .error-message { color: red; margin: 10px 0; padding: 10px; border: 1px solid red; background-color: #ffe6e6; }
-        .error-item { margin: 5px 0; }
-        .success-message { color: green; margin: 10px 0; padding: 10px; border: 1px solid green; background-color: #e6ffe6; }
-    </style>
+    <title>Demande de Visa</title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+    <!-- ================== NAVBAR ================== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">Visa Management System</div>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/"> Accueil</a></li>
+                <li><a href="/demandes/liste"> Mes Demandes</a></li>
+                <li><a href="/visas/liste"> Visas Délivrés</a></li>
+                <li><a href="/cartes-residents/liste"> Cartes Résidentes</a></li>
+                <li><a href="/duplicatas/liste"> Duplicatas</a></li>
+                <li><a href="/demande-duplicata"> Demande Duplicata</a></li>
+            </ul>
+        </div>
+    </nav>
 
-<h2>Formulaire de demande de visa transformable</h2>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1> Nouvelle Demande de Visa</h1>
+            <p>Remplissez le formulaire ci-dessous pour soumettre votre demande</p>
+        </div>
 
-<!-- ================= NAVIGATION ================= -->
-<div style="margin-bottom: 20px;">
-    <a href="/demandes/liste" style="display: inline-block; padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">📋 Mes Demandes</a>
-    <a href="/visas/liste" style="display: inline-block; padding: 10px 15px; background-color: #28a745; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">✅ Visas Délivrés</a>
-    <a href="/duplicatas/liste" style="display: inline-block; padding: 10px 15px; background-color: #ff6b6b; color: white; text-decoration: none; border-radius: 5px; margin-right: 10px;">📋 Duplicatas</a>
-    <a href="/demande-duplicata" style="display: inline-block; padding: 10px 15px; background-color: #6f42c1; color: white; text-decoration: none; border-radius: 5px;">📝 Demande Duplicata</a>
-</div>
+        <div class="content">
+            <!-- Messages d'erreur -->
+            <c:if test="${not empty errors}">
+                <div class="alert alert-danger">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <strong>Erreurs de validation:</strong>
+                        <c:forEach var="error" items="${errors}">
+                            <div> ${error}</div>
+                        </c:forEach>
+                    </div>
+                </div>
+            </c:if>
 
-<!-- ================= AFFICHAGE DES ERREURS ================= -->
-<c:if test="${not empty errors}">
-    <div class="error-message">
-        <strong>Erreurs de validation:</strong>
-        <c:forEach var="error" items="${errors}">
-            <div class="error-item">❌ ${error}</div>
-        </c:forEach>
+            <!-- Message de succès -->
+            <c:if test="${not empty successMessage}">
+                <div class="alert alert-success">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <strong>Succès!</strong>
+                        <p>${successMessage}</p>
+                    </div>
+                </div>
+            </c:if>
+
+            <!-- Formulaire -->
+            <form action="saveDemande" method="post" class="form-container">
+                <!-- Section 1: Informations de la Demande -->
+                <div class="card">
+                    <div class="card-header"> Informations de la Demande</div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="date_demande">Date de la Demande *</label>
+                            <input type="date" id="date_demande" name="date_demande" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Informations Personnelles -->
+                <div class="card">
+                    <div class="card-header"> Informations Personnelles</div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nom">Nom *</label>
+                                <input type="text" id="nom" name="nom" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="prenom">Prénom *</label>
+                                <input type="text" id="prenom" name="prenom" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date_naissance">Date de Naissance</label>
+                                <input type="date" id="date_naissance" name="date_naissance" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="sexe">Sexe</label>
+                                <select id="sexe" name="sexe" class="form-control">
+                                    <option value="Homme">Homme</option>
+                                    <option value="Femme">Femme</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="telephone">Téléphone</label>
+                                <input type="tel" id="telephone" name="telephone" class="form-control" placeholder="+261...">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="form-group form-row full">
+                            <label for="adresse_mada">Adresse à Madagascar</label>
+                            <input type="text" id="adresse_mada" name="adresse_mada" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Nationalités -->
+                <div class="card">
+                    <div class="card-header"> Nationalités</div>
+                    <div class="card-body">
+                        <div class="grid">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="nationalites" value="1"> Malagasy
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="nationalites" value="2"> Française
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="checkbox" name="nationalites" value="3"> Autre
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Passeport -->
+                <div class="card">
+                    <div class="card-header"> Passeport</div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="numero_passeport">Numéro de Passeport</label>
+                                <input type="text" id="numero_passeport" name="numero_passeport" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="date_pass">Date de Délivrance</label>
+                                <input type="date" id="date_pass" name="date_pass" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Situation Familiale -->
+                <div class="card">
+                    <div class="card-header"> Situation Familiale</div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label for="situation_familiale">Situation *</label>
+                            <select id="situation_familiale" name="situation_familiale" class="form-control" required>
+                                <option value="">-- Sélectionnez --</option>
+                                <option value="1">Célibataire</option>
+                                <option value="2">Marié(e)</option>
+                                <option value="3">Divorcé(e)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Type de Visa -->
+                <div class="card">
+                    <div class="card-header"> Type de Visa</div>
+                    <div class="card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="typeVisa">Type *</label>
+                                <select id="typeVisa" name="id_type_visa" class="form-control" onchange="updateDocuments()" required>
+                                    <option value="">-- Sélectionnez --</option>
+                                    <option value="1">Transformable</option>
+                                    <option value="2">Non-transformable</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="categorieVisa">Catégorie *</label>
+                                <select id="categorieVisa" name="categorie_visa" class="form-control" onchange="updateDocuments()" required>
+                                    <option value="">-- Sélectionnez --</option>
+                                    <option value="1">Travailleur</option>
+                                    <option value="2">Investisseur</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Documents -->
+                <div class="card">
+                    <div class="card-header"> Documents à Fournir</div>
+                    <div class="card-body">
+                        <div id="documentsContainer" class="grid">
+                            <c:forEach var="document" items="${documentsCat}">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="checkbox" name="documents" value="${document.id}"> ${document.nom}
+                                </label>
+                            </c:forEach>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="flex mt-4" style="gap: 1rem; justify-content: center;">
+                    <button type="submit" class="btn btn-primary"> Envoyer la Demande</button>
+                    <button type="reset" class="btn btn-secondary"> Réinitialiser</button>
+                </div>
+            </form>
+        </div>
     </div>
-</c:if>
 
-<!-- ================= MESSAGE DE SUCCÈS ================= -->
-<c:if test="${not empty successMessage}">
-    <div class="success-message">
-        <strong>✅ ${successMessage}</strong>
-    </div>
-</c:if>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024-2026 Système de Gestion de Demandes de Visa. Tous droits réservés.</p>
+    </footer>
 
-<form action="saveDemande" method="post">
+    <script src="/WEB-INF/views/js/main.js"></script>
+    <script>
+        function updateDocuments() {
+            const typeId = document.getElementById('typeVisa').value;
+            const categorieId = document.getElementById('categorieVisa').value;
+            let url = '';
 
-    <!-- ================= DATE DEMANDE ================= -->
-    Date demande :
-    <input type="date" name="date_demande" required><br><br>
+            if (typeId && !categorieId) {
+                url = '/api/documents/type/' + typeId;
+            } else if (!typeId && categorieId) {
+                url = '/api/documents/categorie/' + categorieId;
+            } else if (typeId && categorieId) {
+                url = '/api/documents/' + typeId + '/' + categorieId;
+            } else {
+                document.getElementById('documentsContainer').innerHTML = '';
+                return;
+            }
 
-    <!-- ================= PERSONNE ================= -->
-    <h3>Informations personnelles</h3>
-
-    Nom :
-    <input type="text" name="nom" required><br><br>
-
-    Prénom :
-    <input type="text" name="prenom" required><br><br>
-
-    Date de naissance :
-    <input type="date" name="date_naissance"><br><br>
-
-    Sexe :
-    <select name="sexe">
-        <option value="Homme">Homme</option>
-        <option value="Femme">Femme</option>
-    </select><br><br>
-
-    Contact :
-    <input type="text" name="telephone"><br><br>
-
-    Email :
-    <input type="email" name="email"><br><br>
-
-    Adresse Madagascar :
-    <input type="text" name="adresse_mada"><br><br>
-
-    <!-- ================= NATIONALITES ================= -->
-    <h3>Nationalités</h3>
-
-    <input type="checkbox" name="nationalites" value="1"> Malagasy<br>
-    <input type="checkbox" name="nationalites" value="2"> Française<br>
-    <input type="checkbox" name="nationalites" value="3"> Autre<br><br>
-
-    <!-- ================= PASSEPORT ================= -->
-    <h3>Passeport</h3>
-
-    Numéro :
-    <input type="text" name="numero_passeport"><br><br>
-
-    Date de délivrance :
-    <input type="date" name="date_pass"><br><br>
-
-    <!-- ================= SITUATION FAMILIALE ================= -->
-    <h3>Situation familiale</h3>
-
-    <select name="situation_familiale">
-        <option value="1">Célibataire</option>
-        <option value="2">Marié(e)</option>
-        <option value="3">Divorcé(e)</option>
-    </select><br><br>    <!-- ================= VISA ================= -->
-    <h3>Type de visa</h3>
-
-    Type :
-    <select name="id_type_visa" id="typeVisa" onchange="updateDocuments()">
-        <option value="">---</option>
-        <option value="1">Transformable</option>
-        <option value="2">Non-transformable</option>
-    </select><br><br>
-
-    Catégorie :
-    <select name="categorie_visa" id="categorieVisa" onchange="updateDocuments()">
-        <option value="">---</option>
-        <option value="1">Travailleur</option>
-        <option value="2">Investisseur</option>
-    </select><br><br>
-
-    <!-- ================= DOCUMENTS ================= -->
-    <h3>Documents fournis</h3>
-
-    <div id="documentsContainer">
-        <c:forEach var="document" items="${documentsCat}">
-            <input type="checkbox" name="documents" value="${document.id}"> ${document.nom}<br>
-        </c:forEach>
-    </div><br>
-
-    <input type="submit" value="Envoyer la demande">
-
-</form>
-
-<script>
-function updateDocuments() {
-    const typeId = document.getElementById('typeVisa').value;
-    const categorieId = document.getElementById('categorieVisa').value;
-
-    let url = '';
-
-    // 1️⃣ seulement type
-    if (typeId && !categorieId) {
-        url = '/api/documents/type/' + typeId;
-    }
-    // 2️⃣ seulement catégorie
-    else if (!typeId && categorieId) {
-        url = '/api/documents/categorie/' + categorieId;
-    }
-    // 3️⃣ les deux
-    else if (typeId && categorieId) {
-        url = '/api/documents/' + typeId + '/' + categorieId;
-    }
-    // rien sélectionné
-    else {
-        document.getElementById('documentsContainer').innerHTML = '';
-        return;
-    }
-
-    fetch(url)
-        .then(response => response.json())
-        .then(documents => {
-            let html = '';
-            documents.forEach(doc => {
-                html += '<input type="checkbox" name="documents" value="' + doc.id + '"> ' + doc.nom + '<br>';
-            });
-            document.getElementById('documentsContainer').innerHTML = html;
-        })
-        .catch(error => console.error('Erreur:', error));
-}
-</script>
-
+            fetch(url)
+                .then(response => response.json())
+                .then(documents => {
+                    let html = '';
+                    documents.forEach(doc => {
+                        html += '<label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"><input type="checkbox" name="documents" value="' + doc.id + '"> ' + doc.nom + '</label>';
+                    });
+                    document.getElementById('documentsContainer').innerHTML = html;
+                })
+                .catch(error => console.error('Erreur:', error));
+        }
+    </script>
 </body>
 </html>

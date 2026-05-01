@@ -116,12 +116,6 @@ create table contrainte_document_type_visa(
 );
 
 -- ================= AUTRE =================
-create table carte_resident (
-    id serial primary key,
-    numero varchar(255) not null,
-    id_demande int references demande(id)
-);
-
 create table demande_duplicata (
     id serial primary key,
     id_demande int references demande(id),
@@ -142,6 +136,22 @@ create table duplicata_sans_donnee(
     id serial primary key,
     id_demande int references demande(id),
     id_duplicata int references duplicata(id)
+);
+
+create table scan(
+    id serial primary key ,
+    path_fichier varchar(500),
+    id_document int references document(id),
+    date_scan date,
+    id_demande int references demande(id),
+    id_demande_duplicata int references demande_duplicata(id)
+);
+
+create table carte_resident(
+    id serial primary key , 
+    id_demande int references demande(id),
+    date_delivrance date ,
+    date_expiration date
 );
 
 insert into type_visa(nom) values

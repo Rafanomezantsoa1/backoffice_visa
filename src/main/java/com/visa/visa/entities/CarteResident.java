@@ -1,5 +1,7 @@
 package com.visa.visa.entities;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -24,7 +26,14 @@ public class CarteResident {
     
     @Column(nullable = false)
     private String numero;
-      @ManyToOne
+    
+    @Column(name = "date_delivrance")
+    private LocalDate dateDelivrance;
+    
+    @Column(name = "date_expiration")
+    private LocalDate dateExpiration;
+    
+    @ManyToOne
     @JoinColumn(name = "id_demande", referencedColumnName = "id")
     private Demande demande;
 }

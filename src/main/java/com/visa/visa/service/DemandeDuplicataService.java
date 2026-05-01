@@ -46,8 +46,15 @@ public class DemandeDuplicataService {
             logger.info(String.format("=== Création demande duplicata pour passeport: %s ===", numeroPasseport));
 
             // Vérifier que le passeport existe
-            PasseportDemandeur passeport = passeportRepository.findByNumeroPasseport(numeroPasseport)
-                    .orElse(null);
+            // PasseportDemandeur passeport = passeportRepository.findByNumeroPasseport(numeroPasseport)
+            //         .orElse(null);
+            List<PasseportDemandeur> passeports = passeportRepository.findByNumeroPasseport(numeroPasseport);
+
+            if (passeports.isEmpty()) {
+                return "PASSEPORT_NOT_FOUND";
+            }
+
+            PasseportDemandeur passeport = passeports.get(0);
 
             if (passeport == null) {
                 logger.warning(String.format("Passeport non trouvé: %s", numeroPasseport));
