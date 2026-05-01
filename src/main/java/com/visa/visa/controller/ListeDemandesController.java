@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.visa.visa.entities.Demande;
 import com.visa.visa.service.ListeDemandesService;
@@ -19,13 +20,34 @@ import com.visa.visa.service.ListeDemandesService;
 public class ListeDemandesController {
 
     @Autowired
-    private ListeDemandesService service;    @GetMapping("/liste")
-    public String listeDemandes(Model model) {
-        List<Demande> demandes = service.getDemandesParStatut(1); // Statut 1 = Dossier créé
+    private ListeDemandesService service;
+    
+    @GetMapping("/liste")
+    public String listeDemandes(@RequestParam(value = "filtre", required = false) String filtre, Model model) {
+        List<Demande> demandes;
+        
+        if (filtre != null && !filtre.isEmpty()) {
+            try {
+                int statutId = Integer.parseInt(filtre);
+                demandes = service.getDemandesParStatut(statutId);
+            } catch (NumberFormatException e) {
+                demandes = service.getAllDemandes();
+            }
+        } else {
+            // Pas de filtre: afficher TOUS les demandes avec statut 1 ou 2
+            List<Demande> toutes = service.getAllDemandes();
+            demandes = new ArrayList<>();
+            for (Demande d : toutes) {
+                if (d.getStatut() != null && (d.getStatut().getId() == 1 || d.getStatut().getId() == 2)) {
+                    demandes.add(d);
+                }
+            }
+        }
+        
         model.addAttribute("demandes", demandes);
         model.addAttribute("total", demandes.size());
         return "liste-demandes";
-    }    @GetMapping("/detail/{id}") 
+    }@GetMapping("/detail/{id}") 
     public String detailDemande(@PathVariable int id, Model model) {
         Demande demande = service.getDemandeById(id);
         if (demande == null) {

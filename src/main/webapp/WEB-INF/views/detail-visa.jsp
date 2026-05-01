@@ -1,378 +1,258 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Détails du Visa</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-        .header {
-            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
-            color: white;
-            padding: 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .header h1 {
-            font-size: 28px;
-            font-weight: 600;
-        }
-        .back-link {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: rgba(255, 255, 255, 0.2);
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: 0.3s;
-            font-size: 14px;
-        }
-        .back-link:hover {
-            background-color: rgba(255, 255, 255, 0.3);
-        }
         .content {
             padding: 30px;
         }
-        .section {
-            margin-bottom: 30px;
-        }
+
         .section-title {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: 600;
-            color: #333;
-            border-bottom: 3px solid #28a745;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            margin: 20px 0 15px;
+            color: #1e3a8a;
         }
+
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
         }
+
         .info-item {
-            background-color: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #28a745;
+            background: #f4f7ff;
+            padding: 12px;
+            border-left: 4px solid #2563eb;
+            border-radius: 6px;
         }
+
         .info-label {
-            font-weight: 600;
-            color: #28a745;
-            font-size: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #2563eb;
             text-transform: uppercase;
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
+            margin-bottom: 5px;
         }
+
         .info-value {
-            font-size: 16px;
-            color: #333;
-            word-break: break-word;
+            font-size: 14px;
+            color: #111;
         }
+
         .status-badge {
-            display: inline-block;
-            padding: 8px 16px;
-            background-color: #d4edda;
-            color: #155724;
-            border-radius: 20px;
-            font-weight: 600;
+            padding: 5px 10px;
+            background: #dbeafe;
+            color: #1e3a8a;
+            border-radius: 5px;
             font-size: 12px;
         }
+
+        .divider {
+            margin: 25px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
         .documents-list {
             list-style: none;
+            padding: 0;
         }
+
         .documents-list li {
-            padding: 12px;
-            background-color: #f8f9fa;
-            border-left: 4px solid #28a745;
-            margin-bottom: 8px;
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            background: #f8fafc;
+            padding: 10px;
+            margin-bottom: 6px;
+            border-left: 4px solid #22c55e;
+            border-radius: 5px;
         }
-        .documents-list li:before {
-            content: "✓";
-            color: #28a745;
-            font-weight: bold;
-            font-size: 18px;
-        }
+
         .empty-documents {
-            padding: 20px;
             text-align: center;
-            color: #999;
-            background-color: #f8f9fa;
-            border-radius: 8px;
+            padding: 15px;
+            color: #777;
+            background: #f8fafc;
+            border-radius: 6px;
         }
+
         .actions {
+            margin-top: 30px;
             display: flex;
             gap: 10px;
-            margin-top: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
         }
+
         .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
+            padding: 10px 15px;
+            border-radius: 5px;
             text-decoration: none;
-            display: inline-block;
+            font-size: 14px;
         }
+
         .btn-primary {
-            background-color: #28a745;
+            background: #2563eb;
             color: white;
         }
-        .btn-primary:hover {
-            background-color: #218838;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
-        }
+
         .btn-secondary {
-            background-color: #6c757d;
-            color: white;
-        }
-        .btn-secondary:hover {
-            background-color: #5a6268;
-            transform: translateY(-2px);
-        }
-        .detail-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .detail-row.full {
-            grid-template-columns: 1fr;
-        }
-        @media (max-width: 768px) {
-            .detail-row {
-                grid-template-columns: 1fr;
-            }
-            .header {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
-            }
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .icon {
-            font-size: 20px;
-        }
-        .divider {
-            border-bottom: 1px solid #e9ecef;
-            margin: 20px 0;
+            background: #e5e7eb;
+            color: #111;
         }
     </style>
 </head>
+
 <body>
 
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">Visa Management System</div>
+        <ul class="navbar-menu">
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/demandes/liste">Mes Demandes</a></li>
+            <li><a href="/visas/liste">Visas</a></li>
+            <li><a href="/duplicatas/liste">Duplicatas</a></li>
+        </ul>
+    </div>
+</nav>
+
 <div class="container">
-    <!-- En-tête -->
-    <div class="header">
-        <h1>✅ Détails du Visa</h1>
-        <a href="/visas/liste" class="back-link">← Retour à la liste</a>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <h1>Détails Visa #${demande.id}</h1>
+        <p>Informations complètes du dossier</p>
     </div>
 
     <div class="content">
 
-        <!-- Section 1: Informations du Visa -->
-        <div class="section">
-            <div class="section-title">
-                <span class="icon">✅</span>
-                Informations du Visa
+        <!-- ===== VISA INFO ===== -->
+        <div class="section-title">Informations du Visa</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">ID Dossier</div>
+                <div class="info-value">#${demande.id}</div>
             </div>
-            <div class="info-grid">
-                <div class="info-item">
-                    <div class="info-label">Numéro de Dossier</div>
-                    <div class="info-value">#${demande.id}</div>
+
+            <div class="info-item">
+                <div class="info-label">Statut</div>
+                <div class="info-value">
+                    <span class="status-badge">${demande.statut.nom}</span>
                 </div>
-                <div class="info-item">
-                    <div class="info-label">Statut</div>
-                    <div class="info-value">
-                        <span class="status-badge">${demande.statut.nom}</span>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Type de Visa</div>
-                    <div class="info-value">${demande.typeVisa.nom}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Catégorie</div>
-                    <div class="info-value">${demande.categorieVisa.nom}</div>
-                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Type</div>
+                <div class="info-value">${demande.typeVisa.nom}</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Catégorie</div>
+                <div class="info-value">${demande.categorieVisa.nom}</div>
             </div>
         </div>
 
         <div class="divider"></div>
 
-        <!-- Section 2: Informations Personnelles -->
-        <div class="section">
-            <div class="section-title">
-                <span class="icon">👤</span>
-                Informations Personnelles
+        <!-- ===== DEMANDEUR ===== -->
+        <div class="section-title">Informations Personnelles</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Nom</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.nom}</div>
             </div>
-            <div class="info-grid">
-                <div class="info-item">
-                    <div class="info-label">Nom</div>
-                    <div class="info-value">${demande.passeportDemandeur.demandeur.nom}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Prénom</div>
-                    <div class="info-value">${demande.passeportDemandeur.demandeur.prenom}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Date de Naissance</div>
-                    <div class="info-value">
-                        ${demande.passeportDemandeur.demandeur.dateNaissance}
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Sexe</div>
-                    <div class="info-value">${demande.passeportDemandeur.demandeur.sexe}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Nationalité</div>
-                    <div class="info-value">
-                        <c:if test="${not empty demande.passeportDemandeur.demandeur.nationalites}">
-                            <c:forEach var="nat" items="${demande.passeportDemandeur.demandeur.nationalites}" varStatus="status">
-                                ${nat.nationalite.libelle}<c:if test="${!status.last}">, </c:if>
-                            </c:forEach>
-                        </c:if>
-                        <c:if test="${empty demande.passeportDemandeur.demandeur.nationalites}">
-                            Non disponible
-                        </c:if>
-                    </div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Situation Familiale</div>
-                    <div class="info-value">
-                        <c:if test="${not empty demande.passeportDemandeur.demandeur.situationsFamiliales}">
-                            <c:forEach var="sit" items="${demande.passeportDemandeur.demandeur.situationsFamiliales}" varStatus="status">
-                                ${sit.situationFamiliale.situation}<c:if test="${!status.last}">, </c:if>
-                            </c:forEach>
-                        </c:if>
-                        <c:if test="${empty demande.passeportDemandeur.demandeur.situationsFamiliales}">
-                            Non disponible
-                        </c:if>
-                    </div>
-                </div>
+
+            <div class="info-item">
+                <div class="info-label">Prénom</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.prenom}</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Date Naissance</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.dateNaissance}</div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-label">Sexe</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.sexe}</div>
             </div>
         </div>
 
         <div class="divider"></div>
 
-        <!-- Section 3: Coordonnées -->
-        <div class="section">
-            <div class="section-title">
-                <span class="icon">📞</span>
-                Coordonnées de Contact
+        <!-- ===== CONTACT ===== -->
+        <div class="section-title">Contact</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Téléphone</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.telephone}</div>
             </div>
-            <div class="info-grid">
-                <div class="info-item">
-                    <div class="info-label">Téléphone</div>
-                    <div class="info-value">${demande.passeportDemandeur.demandeur.telephone}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Email</div>
-                    <div class="info-value">${demande.passeportDemandeur.demandeur.email}</div>
-                </div>
+
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.email}</div>
             </div>
-            <div class="detail-row full">
-                <div class="info-item">
-                    <div class="info-label">Adresse Madagascar</div>
-                    <div class="info-value">${demande.passeportDemandeur.demandeur.adresseMada}</div>
-                </div>
+
+            <div class="info-item">
+                <div class="info-label">Adresse</div>
+                <div class="info-value">${demande.passeportDemandeur.demandeur.adresseMada}</div>
             </div>
         </div>
 
         <div class="divider"></div>
 
-        <!-- Section 4: Informations Passeport -->
-        <div class="section">
-            <div class="section-title">
-                <span class="icon">🛂</span>
-                Informations Passeport
+        <!-- ===== PASSEPORT ===== -->
+        <div class="section-title">Passeport</div>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Numéro</div>
+                <div class="info-value"><strong>${demande.passeportDemandeur.numeroPasseport}</strong></div>
             </div>
-            <div class="info-grid">
-                <div class="info-item">
-                    <div class="info-label">Numéro de Passeport</div>
-                    <div class="info-value">${demande.passeportDemandeur.numeroPasseport}</div>
-                </div>
-                <div class="info-item">
-                    <div class="info-label">Date du Passeport</div>
-                    <div class="info-value">
-                        <c:if test="${not empty demande.passeportDemandeur.datePass}">
-                            ${demande.passeportDemandeur.datePass}
-                        </c:if>
-                        <c:if test="${empty demande.passeportDemandeur.datePass}">
-                            Non disponible
-                        </c:if>
-                    </div>
-                </div>
+
+            <div class="info-item">
+                <div class="info-label">Date</div>
+                <div class="info-value">${demande.passeportDemandeur.datePass}</div>
             </div>
         </div>
 
         <div class="divider"></div>
 
-        <!-- Section 5: Documents Fournis -->
-        <div class="section">
-            <div class="section-title">
-                <span class="icon">📄</span>
-                Documents Fournis
-            </div>
-            <c:choose>
-                <c:when test="${empty documentsFournis}">
-                    <div class="empty-documents">
-                        📭 Aucun document fourni pour ce visa
-                    </div>
-                </c:when>
-                <c:otherwise>
-                    <ul class="documents-list">
-                        <c:forEach var="doc" items="${documentsFournis}">
-                            <li>${doc.nom}</li>
-                        </c:forEach>
-                    </ul>
-                </c:otherwise>
-            </c:choose>
-        </div>
+        <!-- ===== DOCUMENTS ===== -->
+        <div class="section-title">Documents</div>
 
-        <!-- Actions -->
+        <c:choose>
+            <c:when test="${empty documentsFournis}">
+                <div class="empty-documents">
+                    Aucun document fourni
+                </div>
+            </c:when>
+            <c:otherwise>
+                <ul class="documents-list">
+                    <c:forEach var="doc" items="${documentsFournis}">
+                        <li>${doc.nom}</li>
+                    </c:forEach>
+                </ul>
+            </c:otherwise>
+        </c:choose>
+
+        <!-- ===== ACTIONS ===== -->
         <div class="actions">
-            <a href="/visas/liste" class="btn btn-secondary">← Retour à la liste</a>
+            <a href="/visas/liste" class="btn btn-secondary">Retour</a>
+            <a href="/demandes/detail/${demande.id}" class="btn btn-primary">Voir demande</a>
         </div>
 
     </div>
-
 </div>
 
 </body>

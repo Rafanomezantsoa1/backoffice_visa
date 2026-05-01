@@ -28,10 +28,13 @@ public class DuplicataController {
         return "liste-duplicatas";
     }
 
+
     @GetMapping("/creer")
     public String creerForm() {
         return "creer-duplicata";
-    }    @PostMapping("/creer")
+    }    
+    
+    @PostMapping("/creer")
     public String creerDuplicata(String numeroPasseport, String cause, Model model) {
         if (numeroPasseport == null || numeroPasseport.trim().isEmpty()) {
             model.addAttribute("error", "Le numéro de passeport est requis");
@@ -79,5 +82,10 @@ public class DuplicataController {
         }
         model.addAttribute("duplicata", duplicata);
         return "detail-duplicata";
+    }
+
+    @GetMapping("/nouvelle_duplicata")
+    public String Nouvelleduplicata(){
+        return "nouvelle_duplicata";
     }
 }

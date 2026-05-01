@@ -1,6 +1,7 @@
 package com.visa.visa.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -8,16 +9,18 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.visa.visa.entities.CarteResident;
 import com.visa.visa.entities.DateVisa;
 import com.visa.visa.entities.Demande;
 import com.visa.visa.entities.DemandeDuplicata;
 import com.visa.visa.entities.Document;
 import com.visa.visa.entities.VisaDocument;
+import com.visa.visa.repository.CarteResidentRepository;
 import com.visa.visa.repository.CategorieVisaRepository;
 import com.visa.visa.repository.ContrainteDocumentTypeVisaRepository;
 import com.visa.visa.repository.DateVisaRepository;
-import com.visa.visa.repository.DemandeRepository;
 import com.visa.visa.repository.DemandeDuplicataRepository;
+import com.visa.visa.repository.DemandeRepository;
 import com.visa.visa.repository.DocumentRepository;
 import com.visa.visa.repository.NationaliteRepository;
 import com.visa.visa.repository.SituationFamilialeRepository;
@@ -53,10 +56,11 @@ public class ListeDemandesService {    private static final Logger logger = Logg
     private DateVisaRepository dateVisaRepository;
 
     @Autowired
-    private DemandeDuplicataRepository demandeDuplicataRepository;
+    private DemandeDuplicataRepository demandeDuplicataRepository;    @Autowired
+    private DemandeDuplicataService demandeDuplicataService;
 
     @Autowired
-    private DemandeDuplicataService demandeDuplicataService;
+    private CarteResidentRepository carteResidentRepository;
 
     /**
      * Récupère toutes les demandes avec un statut spécifique
@@ -197,6 +201,14 @@ public class ListeDemandesService {    private static final Logger logger = Logg
                 return "Demande introuvable";
             }
 
+            // ⚠️ VÉRIFIER QUE LE STATUT EST "SCANNÉ" (ID=2) AVANT DE VALIDER
+            if (demande.getStatut() == null || demande.getStatut().getId() != 2) {
+                logger.warning(String.format("Tentative de validation avec statut incorrect. Demande ID=%d, Statut ID=%s", 
+                        demandeId, demande.getStatut() != null ? demande.getStatut().getId() : "NULL"));
+                return "❌ La demande doit être scanée avant validation. Statut actuel: " + 
+                       (demande.getStatut() != null ? demande.getStatut().getNom() : "Inconnu");
+            }
+
             // Valider et convertir les dates
             LocalDate dateDeliv;
             LocalDate dateExpir;
@@ -224,14 +236,21 @@ public class ListeDemandesService {    private static final Logger logger = Logg
             // Créer un nouveau visa
             com.visa.visa.entities.Visa visa = new com.visa.visa.entities.Visa();
             visa.setDemande(demande);
-            visaRepository.save(visa);
-
-            // Créer l'entrée dans date_visa
+            visaRepository.save(visa);            // Créer l'entrée dans date_visa
             DateVisa dateVisa = new DateVisa();
             dateVisa.setDateDelivrance(dateDeliv);
             dateVisa.setDateExpiration(dateExpir);
             dateVisa.setDemande(demande);
-            dateVisaRepository.save(dateVisa);
+            dateVisaRepository.save(dateVisa);            // Créer une carte résident automatiquement
+            CarteResident carteResident = new CarteResident();
+            carteResident.setDemande(demande);
+            carteResident.setDateDelivrance(dateDeliv);
+            carteResident.setDateExpiration(dateExpir);
+            // Générer un numéro unique: CARTE_DEMANDE_ID_TIMESTAMP
+            String numeroCarteResident = String.format("CARTE_%d_%d", demandeId, System.currentTimeMillis());
+            carteResident.setNumero(numeroCarteResident);
+            carteResidentRepository.save(carteResident);
+            logger.info(String.format("Carte résident créée: %s (ID: %d)", numeroCarteResident, carteResident.getId()));
 
             logger.info(String.format("Demande validée avec succès (ID: %d). Visa créé avec dates: %s à %s", 
                     demandeId, dateDeliv, dateExpir));
@@ -266,14 +285,25 @@ public class ListeDemandesService {    private static final Logger logger = Logg
     public boolean validerDemande(int demandeId) {
         String result = validerDemande(demandeId, LocalDate.now().toString(), LocalDate.now().plusYears(1).toString());
         return "SUCCESS".equals(result);
-    }
-
-    /**
+    }    /**
      * Récupère toutes les demandes avec statut "Délivré" (visas valides)
      */
     public List<Demande> getDemandesDelivrees() {
         return demandeRepository.findAll().stream()
                 .filter(d -> d.getStatut() != null && d.getStatut().getId() == 3)
                 .collect(Collectors.toList());
+    }
+
+    /**
+     * Récupère les documents requis pour une demande (obligatoires selon type visa)
+     */
+    public List<Document> getDocumentsRequis(int demandeId) {
+        Demande demande = getDemandeById(demandeId);
+        if (demande == null) {
+            return new ArrayList<>();
+        }
+        
+        // Retourner tous les documents pour l'instant (peut être amélioré avec contraintes)
+        return documentRepository.findAll();
     }
 }

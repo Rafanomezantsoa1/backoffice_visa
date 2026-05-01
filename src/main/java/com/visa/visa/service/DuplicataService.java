@@ -63,8 +63,15 @@ public class DuplicataService {
             logger.info(String.format("=== Début création duplicata pour passeport: %s ===", numeroPasseport));
             
             // VALIDATION 1: Vérifier que le passeport existe
-            PasseportDemandeur passeport = passeportRepository.findByNumeroPasseport(numeroPasseport)
-                    .orElse(null);
+            // PasseportDemandeur passeport = passeportRepository.findByNumeroPasseport(numeroPasseport)
+            //         .orElse(null);
+            List<PasseportDemandeur> passeports = passeportRepository.findByNumeroPasseport(numeroPasseport);
+
+            if (passeports.isEmpty()) {
+                return "PASSEPORT_NOT_FOUND";
+            }
+
+            PasseportDemandeur passeport = passeports.get(0);
 
             if (passeport == null) {
                 logger.warning(String.format("Passeport non trouvé avec le numéro: %s", numeroPasseport));

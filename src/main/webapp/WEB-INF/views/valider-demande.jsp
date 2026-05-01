@@ -6,44 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Valider Demande de Visa</title>
+    <link rel="stylesheet" href="../css/style.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            overflow: hidden;
-        }
-        .header {
-            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        .header h1 {
-            font-size: 24px;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        .header p {
-            opacity: 0.9;
-            font-size: 14px;
-        }
-        .content {
-            padding: 30px;
-        }
         .info-section {
             background-color: #f8f9fa;
             padding: 15px;
@@ -67,250 +31,187 @@
             font-weight: 600;
             color: #555;
         }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #333;
-            font-size: 14px;
-        }
-        input[type="date"] {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: Arial, sans-serif;
-        }
-        input[type="date"]:focus {
-            outline: none;
-            border-color: #28a745;
-            box-shadow: 0 0 5px rgba(40, 167, 69, 0.3);
-        }
-        .error-message {
-            color: #d32f2f;
-            margin: 15px 0;
-            padding: 15px;
-            border: 1px solid #d32f2f;
-            background-color: #ffebee;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        .success-message {
-            color: #155724;
-            margin: 15px 0;
-            padding: 15px;
-            border: 1px solid #28a745;
-            background-color: #d4edda;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        .buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 30px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        button {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 6px;
-            font-size: 14px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-        .btn-submit {
-            background-color: #28a745;
-            color: white;
-        }
-        .btn-submit:hover {
-            background-color: #218838;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
-        }
-        .btn-cancel {
-            background-color: #6c757d;
-            color: white;
-            text-decoration: none;
-            display: inline-block;
-            padding: 12px 30px;
-        }
-        .btn-cancel:hover {
-            background-color: #5a6268;
-            transform: translateY(-2px);
-        }
         .requirement {
             font-size: 13px;
             color: #666;
             margin-top: 5px;
         }
-        .requirement-met {
-            color: #28a745;
-            font-weight: 600;
-        }
-        .divider {
-            border-top: 1px solid #e9ecef;
-            margin: 20px 0;
-        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- En-tête -->
-    <div class="header">
-        <h1>📅 Validation & Dates du Visa</h1>
-        <p>Insérez les dates de validité du visa</p>
-    </div>
+    <!-- ================== NAVBAR ================== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">Visa Management System</div>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="/">Accueil</a></li>
+                <li><a href="/demandes/liste"> Mes Demandes</a></li>
+                <li><a href="/visas/liste"> Visas Délivrés</a></li>
+                <li><a href="/cartes-residents/liste"> Cartes Résidentes</a></li>
+                <li><a href="/duplicatas/liste"> Duplicatas</a></li>
+                <li><a href="/demande-duplicata"> Demande Duplicata</a></li>
+            </ul>
+        </div>
+    </nav>
 
-    <div class="content">
-
-        <!-- Informations de la demande -->
-        <div class="info-section">
-            <h3>📋 Informations de la Demande</h3>
-            <p>
-                <span class="info-label">Numéro Demande:</span>
-                #${demande.id}
-            </p>
-            <p>
-                <span class="info-label">Demandeur:</span>
-                ${demande.passeportDemandeur.demandeur.prenom} ${demande.passeportDemandeur.demandeur.nom}
-            </p>
-            <p>
-                <span class="info-label">Type de Visa:</span>
-                ${demande.typeVisa.nom}
-            </p>
-            <p>
-                <span class="info-label">Catégorie:</span>
-                ${demande.categorieVisa.nom}
-            </p>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1> Validation & Dates du Visa</h1>
+            <p>Insérez les dates de validité du visa</p>
         </div>
 
-        <!-- Messages d'erreur -->
-        <c:if test="${not empty error}">
-            <div class="error-message">
-                ❌ ${error}
+        <div class="content">            <!-- Informations de la demande -->
+            <div class="info-section">
+                <h3> Informations de la Demande</h3>
+                <p>
+                    <span class="info-label">Numéro Demande:</span>
+                    #${demande.id}
+                </p>
+                <p>
+                    <span class="info-label">Demandeur:</span>
+                    ${demande.passeportDemandeur.demandeur.prenom} ${demande.passeportDemandeur.demandeur.nom}
+                </p>
+                <p>
+                    <span class="info-label">Type de Visa:</span>
+                    ${demande.typeVisa.nom}
+                </p>
+                <p>
+                    <span class="info-label">Catégorie:</span>
+                    ${demande.categorieVisa.nom}
+                </p>
             </div>
-        </c:if>
 
-        <c:if test="${not empty success}">
-            <div class="success-message">
-                ✅ ${success}
-            </div>
-        </c:if>
+            <!-- Messages d'erreur -->
+            <c:if test="${not empty error}">
+                <div class="alert alert-danger">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">${error}</div>
+                </div>
+            </c:if>
 
-        <div class="divider"></div>
+            <c:if test="${not empty success}">
+                <div class="alert alert-success">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">${success}</div>
+                </div>
+            </c:if>
 
-        <!-- Formulaire des dates -->
-        <form method="POST" action="/demandes/valider/${demande.id}">
+            <!-- Formulaire des dates -->
+            <div class="card">
+                <div class="card-header">
+                    <h2> Dates de Validité</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/demandes/valider/${demande.id}" class="form">
 
-            <div class="form-group">
-                <label for="dateDelivrance">📅 Date de Délivrance</label>
-                <input 
-                    type="date" 
-                    id="dateDelivrance" 
-                    name="dateDelivrance" 
-                    required
-                    min="1900-01-01"
-                    max=""
-                >
-                <div class="requirement">
-                    ✓ Obligatoire: Date du jour ou antérieure
+                        <div class="form-group">
+                            <label for="dateDelivrance" class="form-label"> Date de Délivrance</label>
+                            <input 
+                                type="date" 
+                                id="dateDelivrance" 
+                                name="dateDelivrance" 
+                                class="form-control"
+                                required
+                                min="1900-01-01"
+                                max=""
+                            >
+                            <div class="requirement">
+                                ✓ Obligatoire: Date du jour ou antérieure
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateExpiration" class="form-label"> Date d'Expiration</label>
+                            <input 
+                                type="date" 
+                                id="dateExpiration" 
+                                name="dateExpiration" 
+                                class="form-control"
+                                required
+                                min="1900-01-01"
+                            >
+                            <div class="requirement">
+                                ✓ Obligatoire: Date après la date de délivrance
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-3">
+                            <button type="submit" class="btn btn-success"> Valider & Créer Visa</button>
+                            <a href="/demandes/detail/${demande.id}" class="btn btn-secondary">← Annuler</a>
+                        </div>
+
+                    </form>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="dateExpiration">📅 Date d'Expiration</label>
-                <input 
-                    type="date" 
-                    id="dateExpiration" 
-                    name="dateExpiration" 
-                    required
-                    min="1900-01-01"
-                >
-                <div class="requirement">
-                    ✓ Obligatoire: Date après la date de délivrance
-                </div>
-            </div>
-
-            <div class="divider"></div>
-
-            <!-- Boutons -->
-            <div class="buttons">
-                <button type="submit" class="btn-submit">✅ Valider & Créer Visa</button>
-                <a href="/demandes/detail/${demande.id}" class="btn-cancel">← Annuler</a>
-            </div>
-
-        </form>
-
+        </div>
     </div>
 
-</div>
+    <script src="/WEB-INF/views/js/main.js"></script>
+    <script>
+        // Script pour valider les dates
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('form');
+            const dateDelivranceInput = document.getElementById('dateDelivrance');
+            const dateExpirationInput = document.getElementById('dateExpiration');
 
-<script>
-    // Script pour valider les dates
-    document.addEventListener('DOMContentLoaded', function() {
-        const form = document.querySelector('form');
-        const dateDelivranceInput = document.getElementById('dateDelivrance');
-        const dateExpirationInput = document.getElementById('dateExpiration');
+            // Définir la date maximale pour délivrance = aujourd'hui
+            const today = new Date().toISOString().split('T')[0];
+            dateDelivranceInput.setAttribute('max', today);
 
-        // Définir la date maximale pour délivrance = aujourd'hui
-        const today = new Date().toISOString().split('T')[0];
-        dateDelivranceInput.setAttribute('max', today);
-
-        // Valider avant soumission
-        form.addEventListener('submit', function(e) {
-            const dateDelivrance = new Date(dateDelivranceInput.value);
-            const dateExpiration = new Date(dateExpirationInput.value);
-
-            if (dateDelivrance >= dateExpiration) {
-                e.preventDefault();
-                alert('❌ Erreur: La date d\'expiration doit être après la date de délivrance!');
-                return false;
-            }
-
-            if (!dateDelivranceInput.value || !dateExpirationInput.value) {
-                e.preventDefault();
-                alert('❌ Erreur: Les deux dates sont obligatoires!');
-                return false;
-            }
-
-            return true;
-        });
-
-        // Validation en temps réel
-        dateDelivranceInput.addEventListener('change', function() {
-            if (dateExpirationInput.value) {
-                const dateDelivrance = new Date(this.value);
-                const dateExpiration = new Date(dateExpirationInput.value);
-                
-                if (dateDelivrance >= dateExpiration) {
-                    dateExpirationInput.style.borderColor = '#d32f2f';
-                } else {
-                    dateExpirationInput.style.borderColor = '#ddd';
-                }
-            }
-        });
-
-        dateExpirationInput.addEventListener('change', function() {
-            if (dateDelivranceInput.value) {
+            // Valider avant soumission
+            form.addEventListener('submit', function(e) {
                 const dateDelivrance = new Date(dateDelivranceInput.value);
-                const dateExpiration = new Date(this.value);
-                
+                const dateExpiration = new Date(dateExpirationInput.value);
+
                 if (dateDelivrance >= dateExpiration) {
-                    this.style.borderColor = '#d32f2f';
-                } else {
-                    this.style.borderColor = '#ddd';
+                    e.preventDefault();
+                    alert(' Erreur: La date d\'expiration doit être après la date de délivrance!');
+                    return false;
                 }
-            }
+
+                if (!dateDelivranceInput.value || !dateExpirationInput.value) {
+                    e.preventDefault();
+                    alert(' Erreur: Les deux dates sont obligatoires!');
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Validation en temps réel
+            dateDelivranceInput.addEventListener('change', function() {
+                if (dateExpirationInput.value) {
+                    const dateDelivrance = new Date(this.value);
+                    const dateExpiration = new Date(dateExpirationInput.value);
+                    
+                    if (dateDelivrance >= dateExpiration) {
+                        dateExpirationInput.style.borderColor = '#dc3545';
+                    } else {
+                        dateExpirationInput.style.borderColor = '';
+                    }
+                }
+            });
+
+            dateExpirationInput.addEventListener('change', function() {
+                if (dateDelivranceInput.value) {
+                    const dateDelivrance = new Date(dateDelivranceInput.value);
+                    const dateExpiration = new Date(this.value);
+                    
+                    if (dateDelivrance >= dateExpiration) {
+                        this.style.borderColor = '#dc3545';
+                    } else {
+                        this.style.borderColor = '';
+                    }
+                }
+            });
         });
-    });
-</script>
+    </script>
 
 </body>
 </html>

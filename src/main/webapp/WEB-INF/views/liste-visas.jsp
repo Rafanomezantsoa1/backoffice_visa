@@ -6,189 +6,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liste des Visas Délivrés</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        h1 {
-            color: #333;
-            border-bottom: 3px solid #28a745;
-            padding-bottom: 10px;
-        }
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-        .stats {
-            background-color: #28a745;
-            color: white;
-            padding: 10px 15px;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-        .navigation {
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-        }
-        .nav-link {
-            display: inline-block;
-            padding: 10px 15px;
-            background-color: #6c757d;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-        .nav-link:hover {
-            background-color: #5a6268;
-        }
-        .nav-link.active {
-            background-color: #28a745;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th {
-            background-color: #28a745;
-            color: white;
-            padding: 12px;
-            text-align: left;
-            font-weight: bold;
-        }
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-        }
-        tr:hover {
-            background-color: #f9f9f9;
-        }
-        .statut-badge {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 3px;
-            font-weight: bold;
-            font-size: 12px;
-            background-color: #d4edda;
-            color: #155724;
-        }
-        .empty-message {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-            font-size: 16px;
-        }
-        .actions {
-            text-align: center;
-        }
-        .action-btn {
-            padding: 6px 12px;
-            margin: 0 5px;
-            font-size: 12px;
-            text-decoration: none;
-            background-color: #28a745;
-            color: white;
-            border-radius: 3px;
-        }
-        .action-btn:hover {
-            background-color: #218838;
-        }
-        .action-btn.secondary {
-            background-color: #007bff;
-        }
-        .action-btn.secondary:hover {
-            background-color: #0056b3;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-<div class="container">
-    <!-- Navigation -->
-    <div class="navigation">
-        <a href="/" class="nav-link">← Retour au formulaire</a>
-        <a href="/demandes/liste" class="nav-link">📋 Demandes en cours</a>
-        <a href="/visas/liste" class="nav-link active">✅ Visas Délivrés</a>
-    </div>
-
-    <!-- Header -->
-    <div class="header">
-        <h1>✅ Liste des Visas Délivrés</h1>
-        <div class="stats">
-            Total: <c:out value="${total}" /> visa(s)
-        </div>
-    </div>
-
-    <!-- Messages de succès/erreur -->
-    <c:if test="${not empty param.success}">
-        <div style="padding: 15px; margin-bottom: 20px; background-color: #d4edda; color: #155724; border-radius: 5px;">
-            ✅ Demande validée avec succès !
-        </div>
-    </c:if>
-
-    <!-- Liste des visas -->
-    <c:choose>
-        <c:when test="${empty visas}">
-            <div class="empty-message">
-                📭 Aucun visa délivré pour le moment
+    <!-- ================== NAVBAR ================== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">Visa Management System</div>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
             </div>
-        </c:when>
-        <c:otherwise>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID Visa</th>
-                        <th>Demandeur</th>
-                        <th>Type de Visa</th>
-                        <th>Catégorie</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <c:forEach var="demande" items="${visas}">
-                        <tr>
-                            <td><c:out value="${demande.id}" /></td>
-                            <td>
-                                <c:out value="${demande.passeportDemandeur.demandeur.nom}" />
-                                <c:out value="${demande.passeportDemandeur.demandeur.prenom}" />
-                            </td>
-                            <td>
-                                <c:out value="${demande.typeVisa.nom}" />
-                            </td>
-                            <td>
-                                <c:out value="${demande.categorieVisa.nom}" />
-                            </td>
-                            <td>
-                                <span class="statut-badge">
-                                    <c:out value="${demande.statut.nom}" />
-                                </span>
-                            </td>
-                            <td class="actions">
-                                <a href="/visas/detail/${demande.id}" class="action-btn secondary">👁️ Voir</a>
-                            </td>
-                        </tr>
-                    </c:forEach>
-                </tbody>
-            </table>
-        </c:otherwise>
-    </c:choose>
+            <ul class="navbar-menu">
+                <li><a href="/"> Accueil</a></li>
+                <li><a href="/demandes/liste"> Mes Demandes</a></li>
+                <li><a href="/visas/liste"> Visas Délivrés</a></li>
+                <li><a href="/cartes-residents/liste"> Cartes Résidentes</a></li>
+                <li><a href="/duplicatas/liste"> Duplicatas</a></li>
+                <li><a href="/demande-duplicata"> Demande Duplicata</a></li>
+            </ul>
+        </div>
+    </nav>
 
-</div>
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1> Visas Délivrés</h1>
+            <p>Liste des visas générés et délivrés</p>
+        </div>
+
+        <div class="content">
+            <!-- Statistiques -->
+            <div class="card mb-3">
+                <div class="card-body flex-between">
+                    <div>
+                        <strong style="font-size: 1.25rem; color: var(--primary-color);">Total: ${total} visa(s)</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <c:if test="${not empty param.success}">
+                <div class="alert alert-success">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">Demande validée avec succès !</div>
+                </div>
+            </c:if>
+
+            <!-- Liste des visas -->
+            <c:choose>
+                <c:when test="${empty visas}">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">  </div>
+                        <div class="empty-state-text">Aucun visa délivré pour le moment</div>
+                    </div>
+                </c:when>
+                <c:otherwise>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID Visa</th>
+                                <th>Demandeur</th>
+                                <th>Type de Visa</th>
+                                <th>Catégorie</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <c:forEach var="demande" items="${visas}">
+                                <tr>
+                                    <td><span class="badge badge-primary">#${demande.id}</span></td>
+                                    <td>
+                                        ${demande.passeportDemandeur.demandeur.nom}
+                                        ${demande.passeportDemandeur.demandeur.prenom}
+                                    </td>
+                                    <td>${demande.typeVisa.nom}</td>
+                                    <td>${demande.categorieVisa.nom}</td>
+                                    <td>
+                                        <span class="badge badge-success">${demande.statut.nom}</span>
+                                    </td>
+                                    <td class="flex" style="gap: 0.25rem;">
+                                        <a href="/visas/detail/${demande.id}" class="btn btn-small btn-secondary">👁️</a>
+                                        <a href="/demandes/detail/${demande.id}" class="btn btn-small btn-secondary">📋</a>
+                                    </td>
+                                </tr>
+                            </c:forEach>
+                        </tbody>
+                    </table>
+                </c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024-2026 Système de Gestion de Demandes de Visa. Tous droits réservés.</p>
+    </footer>
+
+    <script src="/WEB-INF/views/js/main.js"></script>
 
 </body>
 </html>
