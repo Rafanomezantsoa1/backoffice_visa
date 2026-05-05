@@ -246,6 +246,7 @@
             </form>
 
             <a class="btn btn-primary" href="/demandes/scanner/${demande.id}">Scanner</a>
+            <button class="btn btn-secondary" type="button" onclick="showQrModal(${demande.id})">🔳 Voir QR</button>
             <a class="btn btn-info" href="/demandes/modifier/${demande.id}">Modifier</a>
             <a class="btn btn-secondary" href="/demandes/liste">Retour</a>
 
@@ -254,5 +255,34 @@
 
 </div>
 
-</body>
-</html>
+        <!-- QR Modal -->
+        <div id="qrModal" style="display:none;">
+            <div id="qrBackdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9998;" onclick="hideQrModal()"></div>
+            <div style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:16px;border-radius:8px;z-index:9999;max-width:90%;width:360px;box-shadow:0 8px 24px rgba(0,0,0,0.2)">
+                <button style="float:right;border:none;background:transparent;font-size:18px;cursor:pointer" onclick="hideQrModal()">✖</button>
+                <h3 style="margin:0 0 8px 0">QR code</h3>
+                <div style="text-align:center">
+                    <img id="qrModalImg" src="" alt="QR code" style="max-width:100%;height:auto;border:1px solid #eee;padding:6px;background:#fff;border-radius:6px" />
+                </div>
+                <div style="text-align:center;margin-top:8px">
+                    <a id="qrModalLink" href="#" target="_blank" style="display:inline-block;padding:8px 12px;background:#0b5ea8;color:#fff;border-radius:6px;text-decoration:none">Ouvrir en grand</a>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function showQrModal(id) {
+                var src = '/demandes/qr/' + id;
+                document.getElementById('qrModalImg').src = src;
+                document.getElementById('qrModalLink').href = src;
+                document.getElementById('qrModal').style.display = 'block';
+            }
+            function hideQrModal() {
+                document.getElementById('qrModal').style.display = 'none';
+                document.getElementById('qrModalImg').src = '';
+                document.getElementById('qrModalLink').href = '#';
+            }
+        </script>
+
+    </body>
+    </html>
