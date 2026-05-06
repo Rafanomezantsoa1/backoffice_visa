@@ -14,6 +14,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import com.visa.visa.entities.Demande;
 import com.visa.visa.service.ListeDemandesService;
+import com.visa.visa.service.QrService;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 
 @Controller
 @RequestMapping("/demandes")
@@ -21,6 +26,9 @@ public class ListeDemandesController {
 
     @Autowired
     private ListeDemandesService service;
+
+    @Autowired
+    private QrService qrService;
     
     @GetMapping("/liste")
     public String listeDemandes(@RequestParam(value = "filtre", required = false) String filtre, Model model) {
@@ -135,6 +143,30 @@ public class ListeDemandesController {
             model.addAttribute("documents", service.getAllDocuments());
             model.addAttribute("documentsFournis", service.getDocumentsFournisByDemande(id));
             return "modifier-demande";
+        }
+    }
+
+    @GetMapping("/qr/{id}")
+    public ResponseEntity<byte[]> getQr(@PathVariable int id, HttpServletRequest request) {
+        Demande demande = service.getDemandeById(id);
+        if (demande == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        String scheme = request.getScheme();
+        String host = request.getServerName();
+        int port = request.getServerPort();
+        String base = scheme + "://" + host + ( (port==80||port==443) ? "" : ":"+port );
+        String link = base + "/demandes/detail/" + demande.getId();
+
+        try {
+            byte[] png = qrService.generateQrPng(link, 300);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=demande-" + id + "-qr.png")
+                    .contentType(MediaType.IMAGE_PNG)
+                    .body(png);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).build();
         }
     }
 }
